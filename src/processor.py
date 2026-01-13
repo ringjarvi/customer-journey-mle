@@ -46,3 +46,24 @@ class ClickstreamProcessor:
         """Groups actions chronologically per visitor."""
         df = df.sort_values(['visitorid', 'timestamp'])
         return df.groupby('visitorid')['event'].apply(list).reset_index()
+
+    def get_item_metadata(self, props_df, item_id):
+        """Retrieves all properties for a specific item."""
+        return props_df[props_df['itemid'] == item_id]
+
+    def get_top_properties(self, props_df, n=10):
+        """Identifies the most frequent properties (e.g., categoryid)."""
+        return props_df['property'].value_counts().head(n)
+
+    def create_intent_features(self, events_df, props_df):
+        """
+        Engineers features for Task 1: 
+        Maps user view history to category affinity.
+        """
+        # Join events with categoryid
+        cat_only = props_df[props_df['property'] == 'categoryid']
+        enriched = events_df.merge(cat_only[['itemid', 'value']], on='itemid', how='left')
+        
+        # Calculate 'Category Momentum' (views per category)
+        affinity = enriched[enriched['event'] == 'view'].groupby(['visitorid', 'value']).size()
+        return affinity.reset_index(name='view_count')
