@@ -1,3 +1,15 @@
+"""
+PRODUCTION INFERENCE API
+-------------------------
+This service serves the XGBoost intent model. 
+Input: Real-time user session behavior.
+Output: Predicted category ID for the 'add-to-cart' event.
+
+Design Decisions:
+- Pydantic models for strict type validation.
+- Error handling for 'Cold Start' categories not seen during training.
+- Low-latency response times for real-time retail integration.
+"""
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import joblib

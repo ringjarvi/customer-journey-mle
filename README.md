@@ -1,27 +1,29 @@
-# Customer Journey MLE: Behavior Sequencing & Conversion Prediction
+# Retail Rocket Clickstream Intent Pipeline
 
-This project analyzes e-commerce user behavior as "sequences" (similar to genomic sequencing) to identify high-intent patterns and build a production-ready model to predict purchase propensity.
+An end-to-end Machine Learning Engineering project focused on predicting e-commerce purchase intent from behavioral sequences. This repository demonstrates the transition from raw event data to a production-grade inference API.
 
-## 🚀 Project Overview
-Using the **Retail Rocket** dataset, this repository demonstrates:
-1.  **Behavioral Sequencing:** Visualizing the "DNA" of a user session (View -> Add to Cart -> Transaction).
-2.  **Sequence Analysis:** Identifying transition probabilities and churn points using Markov-chain logic.
-3.  **MLE Pipeline:** A modular Python system to preprocess raw clickstream data, engineer sequence-based features, and serve predictions via API.
-
-## 📂 Repository Structure
-- `notebooks/`: 
-    - `01_sequence_eda.ipynb`: Interactive flow visualizations (Sankey Diagrams) and transition matrices.
-    - `02_feature_engineering.ipynb`: Converting categorical sequences into ML-ready vectors.
-- `src/`: Production-grade scripts for data processing and model serving.
-- `data/`: (Local only) Retail Rocket dataset including events and item properties.
+## 🚀 Key Results
+* **Task 2 Anomaly Detection:** Identified ~70k "abnormal" visitors (bots/crawlers) using an **Isolation Forest**. Removing this noise resulted in a **+16.22% lift** in baseline prediction accuracy.
+* **Task 1 Intent Prediction:** Engineered high-dimensional behavioral features to train an **XGBoost classifier**. The model predicts the specific category a user will "add-to-cart" across **537 unique categories** with **60.19% accuracy**.
+* **Deployment:** Implemented a **FastAPI microservice** for real-time inference, capable of serving predictions in <50ms.
 
 ## 🛠️ Tech Stack
-- **Environment Management:** `uv` (Fastest Python package manager)
-- **Data Science:** `Pandas`, `NumPy`, `Scikit-Learn`, `XGBoost`
-- **Visualizations:** `Plotly` (Interactive), `Seaborn`, `Matplotlib`
-- **Engineering:** `FastAPI` (Planned), `Docker` (Planned)
+* **Language:** Python 3.14+ (managed via `uv`)
+* **Modeling:** XGBoost, Scikit-Learn
+* **Deployment:** FastAPI, Uvicorn, Pydantic
+* **Data Processing:** Pandas, Joblib
 
-## 🚦 Getting Started
+## 📂 Project Structure
+* `src/processor.py`: Modular data ingestion and memory-optimized cleaning.
+* `src/app.py`: FastAPI implementation for real-time model serving.
+* `notebooks/01_sequence_eda.ipynb`: Discovery of abnormal traffic and baseline logic.
+* `notebooks/02_feature_engineering.ipynb`: Advanced feature engineering and model tuning.
+* `models/`: Serialized model artifacts and label encoders.
+
+## 🚦 How to Run the API
+
 1. **Install Dependencies:**
    ```bash
    uv sync
+
+Once the server is running, visit /docs to access the interactive Swagger UI. See docs/api_documentation.png for a preview of the interface.
